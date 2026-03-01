@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CHILLZONE — Premium underground café experience. Coffee. Vibes. Energy. Nitro brews, cold blasts, and late-night neon ambience.">
+    <title>CHILLZONE — Coffee. Vibes. Energy.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <span class="preloader-text">CHILLZONE</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">☕</span>
+                <span class="logo-text">CHILL<span class="logo-accent">ZONE</span></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+                <li><a href="#ambience" class="nav-link" data-section="ambience">Ambience</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <button class="nav-cta" id="nav-order-btn">Order Now</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+        </div>
+
+        <!-- Anti-Gravity Physics Canvas -->
+        <canvas id="physics-canvas" class="physics-canvas"></canvas>
+
+        <!-- Floating draggable objects -->
+        <div id="floating-objects" class="floating-objects">
+            <div class="float-obj draggable" data-mass="1.2" style="--delay: 0s; --x: 10%; --y: 15%;">
+                <span>☕</span>
+            </div>
+            <div class="float-obj draggable" data-mass="0.8" style="--delay: 0.3s; --x: 80%; --y: 20%;">
+                <span>🧊</span>
+            </div>
+            <div class="float-obj draggable" data-mass="1.0" style="--delay: 0.6s; --x: 25%; --y: 70%;">
+                <span>🔥</span>
+            </div>
+            <div class="float-obj draggable" data-mass="0.6" style="--delay: 0.9s; --x: 70%; --y: 65%;">
+                <span>⚡</span>
+            </div>
+            <div class="float-obj draggable" data-mass="1.5" style="--delay: 1.2s; --x: 50%; --y: 30%;">
+                <span>🍵</span>
+            </div>
+            <div class="float-obj draggable shape-obj neon-circle" data-mass="0.5" style="--delay: 0.2s; --x: 15%; --y: 45%;"></div>
+            <div class="float-obj draggable shape-obj neon-triangle" data-mass="0.7" style="--delay: 0.5s; --x: 85%; --y: 50%;"></div>
+            <div class="float-obj draggable shape-obj neon-diamond" data-mass="0.9" style="--delay: 0.8s; --x: 60%; --y: 80%;"></div>
+            <div class="float-obj draggable shape-obj neon-square" data-mass="0.4" style="--delay: 1.1s; --x: 35%; --y: 85%;"></div>
+            <div class="float-obj draggable" data-mass="1.1" style="--delay: 1.4s; --x: 90%; --y: 35%;">
+                <span>🫧</span>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge animate-reveal">
+                <span class="badge-dot"></span>
+                NOW OPEN — LATE NIGHT VIBES
+            </div>
+            <h1 class="hero-title animate-reveal">
+                <span class="title-line">ENTER THE</span>
+                <span class="title-line title-accent">CHILL ZONE</span>
+            </h1>
+            <p class="hero-subtitle animate-reveal">Coffee. Vibes. Energy.</p>
+            <p class="hero-desc animate-reveal">Where underground energy meets premium taste. Your late-night escape into a world of bold flavors and electric ambience.</p>
+            <div class="hero-actions animate-reveal">
+                <button class="btn btn-primary glow-btn" id="hero-order-btn">
+                    <span class="btn-text">Order Now</span>
+                    <span class="btn-glow"></span>
+                    <span class="btn-particles"></span>
+                </button>
+                <button class="btn btn-outline" id="hero-explore-btn">
+                    <span class="btn-text">Explore Menu</span>
+                    <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            <div class="hero-stats animate-reveal">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">Signature Drinks</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="10">0</span><span class="stat-suffix">K+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="4">0</span><span class="stat-suffix">.9★</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" id="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="about-image-wrapper scroll-reveal">
+                        <div class="about-image-card">
+                            <div class="image-placeholder">
+                                <div class="image-neon-border"></div>
+                                <div class="image-inner">
+                                    <span class="image-icon">☕</span>
+                                    <span class="image-text">EST. 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-float-card card-1">
+                            <span class="float-card-icon">🔥</span>
+                            <span>Premium Roast</span>
+                        </div>
+                        <div class="about-float-card card-2">
+                            <span class="float-card-icon">⚡</span>
+                            <span>Open Till 2AM</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag scroll-reveal">WHO WE ARE</span>
+                    <h2 class="section-title scroll-reveal">Not Your Average<br><span class="text-gradient">Coffee Shop</span></h2>
+                    <p class="about-text scroll-reveal">CHILLZONE isn't just a café — it's a statement. Born from the underground, crafted for the bold. We fuse premium single-origin coffee with an electric atmosphere that hits different after dark.</p>
+                    <p class="about-text scroll-reveal">Every cup is a vibe. Every visit is an experience. We don't do basic — we do legendary.</p>
+                    <div class="about-features scroll-reveal">
+                        <div class="feature-item">
+                            <div class="feature-icon">🌙</div>
+                            <div>
+                                <h4>Late Night Hours</h4>
+                                <p>Open till 2AM, every night</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎵</div>
+                            <div>
+                                <h4>Live DJ Sets</h4>
+                                <p>Curated beats & lo-fi sessions</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <div>
+                                <h4>Premium Beans</h4>
+                                <p>Single-origin, ethically sourced</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-container">
+            <div class="menu-header">
+                <span class="section-tag scroll-reveal">OUR MENU</span>
+                <h2 class="section-title scroll-reveal">Signature<br><span class="text-gradient">Creations</span></h2>
+                <p class="section-desc scroll-reveal">Each drink is crafted to perfection. Bold flavors. Smooth finishes. Zero compromise.</p>
+            </div>
+
+            <div class="menu-filter scroll-reveal">
+                <button class="filter-btn active" data-filter="all">All Drinks</button>
+                <button class="filter-btn" data-filter="hot">Hot</button>
+                <button class="filter-btn" data-filter="cold">Cold</button>
+                <button class="filter-btn" data-filter="special">Specials</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Nitro Coffee -->
+                <div class="menu-card scroll-reveal" data-category="cold special">
+                    <div class="card-glow"></div>
+                    <div class="card-badge">BESTSELLER</div>
+                    <div class="card-image">
+                        <span class="card-emoji">🥤</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Nitro Coffee</h3>
+                        <p class="card-desc">Nitrogen-infused cold brew with a silky cascade effect. Smooth, bold, unforgettable.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$6.99</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Cold</span>
+                        <span class="tag">Bold</span>
+                    </div>
+                </div>
+
+                <!-- Cold Brew Blast -->
+                <div class="menu-card scroll-reveal" data-category="cold">
+                    <div class="card-glow"></div>
+                    <div class="card-image">
+                        <span class="card-emoji">🧊</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cold Brew Blast</h3>
+                        <p class="card-desc">24-hour steeped cold brew with a double-shot espresso kick. Ice cold intensity.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$5.99</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Cold</span>
+                        <span class="tag">Strong</span>
+                    </div>
+                </div>
+
+                <!-- Mocha Storm -->
+                <div class="menu-card scroll-reveal" data-category="hot special">
+                    <div class="card-glow"></div>
+                    <div class="card-badge badge-new">NEW</div>
+                    <div class="card-image">
+                        <span class="card-emoji">🌪️</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mocha Storm</h3>
+                        <p class="card-desc">Dark chocolate espresso whirlwind with whipped cream peaks. A storm in every sip.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$7.49</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Hot</span>
+                        <span class="tag">Chocolate</span>
+                    </div>
+                </div>
+
+                <!-- Chill Latte -->
+                <div class="menu-card scroll-reveal" data-category="cold">
+                    <div class="card-glow"></div>
+                    <div class="card-image">
+                        <span class="card-emoji">🍦</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Chill Latte</h3>
+                        <p class="card-desc">Vanilla-infused iced latte with caramel drizzle. Smooth, sweet, dangerously addictive.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$5.49</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Cold</span>
+                        <span class="tag">Sweet</span>
+                    </div>
+                </div>
+
+                <!-- Midnight Espresso -->
+                <div class="menu-card scroll-reveal" data-category="hot">
+                    <div class="card-glow"></div>
+                    <div class="card-image">
+                        <span class="card-emoji">🌑</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Midnight Espresso</h3>
+                        <p class="card-desc">Triple-shot dark roast espresso. Pure. Uncut. For those who don't sleep.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$4.99</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Hot</span>
+                        <span class="tag">Intense</span>
+                    </div>
+                </div>
+
+                <!-- Neon Matcha -->
+                <div class="menu-card scroll-reveal" data-category="cold special">
+                    <div class="card-glow"></div>
+                    <div class="card-badge badge-hot">🔥 HOT</div>
+                    <div class="card-image">
+                        <span class="card-emoji">🍵</span>
+                        <div class="card-image-ring"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Neon Matcha</h3>
+                        <p class="card-desc">Electric green matcha latte with oat milk. Japanese grade-A ceremonial matcha.</p>
+                        <div class="card-footer">
+                            <span class="card-price">$6.49</span>
+                            <button class="card-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-tags">
+                        <span class="tag">Cold</span>
+                        <span class="tag">Matcha</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambience Section -->
+    <section id="ambience" class="ambience-section">
+        <div class="parallax-bg" id="parallax-bg">
+            <div class="parallax-layer layer-1"></div>
+            <div class="parallax-layer layer-2"></div>
+            <div class="parallax-layer layer-3"></div>
+        </div>
+        <div class="ambience-overlay"></div>
+        <div class="section-container ambience-content">
+            <span class="section-tag scroll-reveal">THE EXPERIENCE</span>
+            <h2 class="section-title ambience-title scroll-reveal">Feel The<br><span class="text-gradient">Atmosphere</span></h2>
+            <p class="section-desc ambience-desc scroll-reveal">Step into a realm where neon lights dance with shadows, lo-fi beats fill the air, and every corner tells a story. This isn't just coffee — this is culture.</p>
+
+            <div class="ambience-features scroll-reveal">
+                <div class="ambience-card">
+                    <div class="amb-icon">🎧</div>
+                    <h3>Curated Soundscapes</h3>
+                    <p>Lo-fi, jazz, electronic — our DJs craft the perfect sonic backdrop for your vibe.</p>
+                </div>
+                <div class="ambience-card">
+                    <div class="amb-icon">💡</div>
+                    <h3>Neon Immersion</h3>
+                    <p>RGB-controlled lighting that shifts with the mood. Every hour feels different.</p>
+                </div>
+                <div class="ambience-card">
+                    <div class="amb-icon">🛋️</div>
+                    <h3>Luxury Seating</h3>
+                    <p>Velvet booths, floating tables, and private corners designed for comfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag scroll-reveal">GET IN TOUCH</span>
+                    <h2 class="section-title scroll-reveal">Find Your<br><span class="text-gradient">Chill Zone</span></h2>
+                    <p class="section-desc scroll-reveal">Drop by, reach out, or just vibe with us online. We're always here.</p>
+
+                    <div class="contact-details scroll-reveal">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>42 Neon Street, Downtown<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕐</div>
+                            <div>
+                                <h4>Hours</h4>
+                                <p>Mon–Sun: 10AM – 2AM<br>Never closed. Ever.</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <h4>Contact</h4>
+                                <p>hello@chillzone.café<br>+1 (555) CHILL-00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links scroll-reveal">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper scroll-reveal">
+                    <form class="contact-form" id="contact-form">
+                        <h3 class="form-title">Send us a message</h3>
+                        <div class="form-group">
+                            <input type="text" id="name-input" class="form-input" placeholder=" " required>
+                            <label for="name-input" class="form-label">Your Name</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email-input" class="form-input" placeholder=" " required>
+                            <label for="email-input" class="form-label">Your Email</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message-input" class="form-input form-textarea" placeholder=" " rows="4" required></textarea>
+                            <label for="message-input" class="form-label">Your Message</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary glow-btn form-submit" id="submit-btn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                        <div class="form-success" id="form-success">
+                            <span class="success-icon">✓</span>
+                            <span>Message sent! We'll get back to you soon. 🔥</span>
+                        </div>
+                    </form>
+
+                    <!-- Map placeholder -->
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <div class="map-pin">📍</div>
+                            <div class="map-grid-overlay"></div>
+                            <span class="map-label">42 Neon Street, Downtown NYC</span>
+                            <div class="map-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-logo">☕ CHILL<span class="logo-accent">ZONE</span></span>
+                    <p class="footer-tagline">Coffee. Vibes. Energy.</p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Navigate</h4>
+                        <a href="#hero">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CHILLZONE. All rights reserved. Built with 🔥 and ☕</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Anti-Gravity Toggle -->
+    <button class="antigravity-toggle" id="antigravity-toggle" title="Toggle Anti-Gravity Mode">
+        <span class="toggle-icon">🌀</span>
+        <span class="toggle-label">Anti-Gravity</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
